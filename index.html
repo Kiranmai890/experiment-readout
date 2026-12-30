@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lift · Should the new checkout ship?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <b>Lift</b
+      ><a href="https://github.com/Kiranmai890/experiment-readout"
+        >View source ↗</a
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Should the new checkout ship?</h1>
+        <p>
+          Compare two checkout flows and decide whether the conversion gain
+          clears your minimum worthwhile effect.
+        </p>
+      </div>
+      <div class="layout">
+        <aside>
+          <h2>Inputs</h2>
+          <label
+            >Control visitors<input
+              type="number"
+              min="0"
+              max="100000000"
+              id="n0"
+              value="8000" /></label
+          ><label
+            >Control purchases<input
+              type="number"
+              min="0"
+              max="100000000"
+              id="n1"
+              value="640" /></label
+          ><label
+            >Variant visitors<input
+              type="number"
+              min="0"
+              max="100000000"
+              id="n2"
+              value="8150" /></label
+          ><label
+            >Variant purchases<input
+              type="number"
+              min="0"
+              max="100000000"
+              id="n3"
+              value="778" /></label
+          ><label
+            ><output id="minGainOut">0.5</output>Minimum gain (pp)<input
+              type="range"
+              id="minGain"
+              min="0"
+              max="5"
+              value="0.5"
+              step="0.1" /></label
+          ><button id="reset">Reset example</button>
+        </aside>
+        <article id="result" aria-live="polite">
+          <noscript>Enable JavaScript to run this example.</noscript>
+        </article>
+      </div>
+      <details>
+        <summary>Method and assumptions</summary>
+        <p>
+          For independent groups at a fixed sample size, estimate the absolute
+          difference between two conversion rates. The unpooled normal 95%
+          interval uses 1.96 standard errors. Require at least ten purchases and
+          ten non-purchases in each group. Check guardrails and assignment
+          quality separately. Repeated peeking invalidates this interpretation.
+        </p>
+      </details>
+    </main>
+    <footer>
+      Runs locally in your browser<a
+        href="https://github.com/Kiranmai890/experiment-readout/blob/main/test.js"
+        >Tests ↗</a
+      >
+    </footer>
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
